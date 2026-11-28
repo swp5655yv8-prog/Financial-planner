@@ -16,3 +16,12 @@ Gegevens blijven in de browser (localStorage). Er staan geen persoonlijke gegeve
 1. Basisplanner met jaarlijkse reservering (klaar)
 2. Bankkoppeling voor automatische uitgaven
 3. Boodschappenplanner (klaar, zit in index.html)
+
+## Wekelijks aanbiedingen verversen
+De planner leest `aanbiedingen.json`. Elke donderdag om 18:00 herinnert je telefoon je eraan.
+1. Stuur Claude: "ververs de aanbiedingen". Claude geeft een nieuw `aanbiedingen.json`.
+2. Open in GitHub het bestand `aanbiedingen.json`, klik op het potlood, plak de nieuwe tekst en kies "Commit changes".
+3. Na ongeveer een minuut is de planner bijgewerkt. Een groene of rode melding bovenaan de boodschappenplanner toont tot wanneer de aanbiedingen gelden.
+
+Formaat: `{"geldig_van":"2026-12-03","geldig_tot":"2026-12-09","bron":"...","aanbiedingen":[{"product":"Melk","winkel":"Aldi","prijs":3.5}]}`
+`product` is een deel van de productnaam in de planner, `prijs` is de prijs voor de weekhoeveelheid.
