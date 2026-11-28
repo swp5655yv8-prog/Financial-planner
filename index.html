@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mijn financiële planner</title>
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#16202e;--mute:#5a687c;--line:#d8dfeb;--acc:#1d4ed8;--accbg:#e3ebff;--bad:#b42318;--badbg:#fde7e4;--ok:#17653c;--okbg:#e0f3e8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141c;--card:#18202c;--ink:#e8edf5;--mute:#9aa8bc;--line:#2a3547;--acc:#7da2ff;--accbg:#1c2a4a;--bad:#ff9a8f;--badbg:#3b1d1a;--ok:#7fdca6;--okbg:#14301f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:620px;margin:0 auto;padding:14px}
+h1{font:700 22px/1.2 Georgia,serif;margin:6px 0 2px}
+h2{font:700 17px/1.3 Georgia,serif;margin:0 0 8px}
+p{margin:0 0 8px}
+.mute{color:var(--mute);font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.hero{text-align:center;padding:20px 14px}
+.big{font:700 52px/1.05 Georgia,serif;color:var(--acc)}
+.big.neg{color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--mute);flex:1;min-width:110px}
+input,select,button{font:16px system-ui,sans-serif;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{background:var(--acc);color:var(--card);border:0;font-weight:600;cursor:pointer}
+button.x{background:transparent;color:var(--mute);padding:2px 10px;font-size:18px}
+ul{list-style:none;margin:8px 0 0;padding:0}
+li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);align-items:center}
+li b{font-weight:600}
+.pot{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.pot:last-child{border:0;font-weight:700}
+.msg{border-radius:8px;padding:10px;margin:6px 0;font-size:15px}
+.msg.bad{background:var(--badbg);color:var(--bad)}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.msg.info{background:var(--accbg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Mijn financiële planner</h1>
+<p class="mute">Eerst jezelf betalen, vier potjes, één weekgetal. Alles blijft in deze browser staan.</p>
+
+<section class="hero">
+<div id="big" class="big">€0</div>
+<p id="biglabel" class="mute">Vul onderaan eerst je basisgegevens in.</p>
+<div class="row" style="margin-top:10px">
+<label>Uitgegeven (vrij te besteden)<input id="sp" type="number" min="0" step="0.01" inputmode="decimal" placeholder="€"></label>
+<label>Waarvoor (optioneel)<input id="sn" type="text" maxlength="30"></label>
+<button id="spadd">Toevoegen</button>
+</div>
+<ul id="splist"></ul>
+</section>
+
+<section>
+<h2>Maandcheck</h2>
+<div id="check"></div>
+</section>
+
+<section>
+<h2>Verdeling per maand</h2>
+<div id="pots"></div>
+</section>
+
+<section>
+<h2>Basis</h2>
+<div class="row">
+<label>Netto maandinkomen (€)<input id="income" type="number" min="0" step="1" inputmode="decimal"></label>
+<label>Eerst jezelf betalen: sparen/beleggen (€)<input id="save" type="number" min="0" step="1" inputmode="decimal"></label>
+</div>
+<div class="row" style="margin-top:8px">
+<label>Boodschappen en gezin per maand (€)<input id="groc" type="number" min="0" step="1" inputmode="decimal"></label>
+<label>Nu in de jaarlijkse spaarrekening (€)<input id="pot" type="number" min="0" step="1" inputmode="decimal"></label>
+</div>
+</section>
+
+<section>
+<h2>Vaste lasten per maand</h2>
+<p class="mute">Huur of hypotheek, energie, zorgpremie, telefoon, abonnementen.</p>
+<div class="row">
+<label>Naam<input id="fn" type="text" maxlength="30"></label>
+<label>Per maand (€)<input id="fa" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<button id="fadd">Toevoegen</button>
+</div>
+<ul id="fixed"></ul>
+</section>
+
+<section>
+<h2>Jaarlijkse kosten</h2>
+<p class="mute">Gemeentebelasting, verzekeringen, eigen risico, apk, tandarts, schoolkosten. Geef de maand van betaling.</p>
+<div class="row">
+<label>Naam<input id="an" type="text" maxlength="30"></label>
+<label>Bedrag (€)<input id="aa" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<label>Maand<select id="am"></select></label>
+<button id="aadd">Toevoegen</button>
+</div>
+<ul id="ann"></ul>
+</section>
+</main>
+
+<script>
+var M=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+var D={income:0,save:0,groc:0,pot:0,fixed:[],ann:[],spend:[]};
+try{var s=localStorage.getItem("fp");if(s)D=Object.assign(D,JSON.parse(s))}catch(e){}
+function save(){try{localStorage.setItem("fp",JSON.stringify(D))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function eur(n){return new Intl.NumberFormat("nl-NL",{style:"currency",currency:"EUR",maximumFractionDigits:2}).format(n)}
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function sum(a,f){return a.reduce(function(t,x){return t+f(x)},0)}
+function weekStart(){var n=new Date(),d=(n.getDay()+6)%7;return new Date(n.getFullYear(),n.getMonth(),n.getDate()-d).getTime()}
+function calc(){
+var fixed=sum(D.fixed,function(x){return x.a}),res=sum(D.ann,function(x){return x.a})/12;
+var free=D.income-D.save-fixed-D.groc-res;
+return{fixed:fixed,res:res,free:free,week:free*12/52}}
+function sim(res){
+var cm=new Date().getMonth(),bal=D.pot,min=bal,minD=0,minName="";
+for(var d=0;d<12;d++){if(d>0)bal+=res;
+D.ann.forEach(function(x){if(((x.m-cm)+12)%12==d){bal-=x.a;if(bal<min){min=bal;minD=d;minName=x.n}}})}
+return{min:min,d:minD,name:minName,cm:cm}}
+function render(){
+var c=calc(),ws=weekStart();
+var spent=sum(D.spend.filter(function(x){return x.t>=ws}),function(x){return x.a});
+var left=c.week-spent;
+$("big").textContent=eur(left);$("big").className="big"+(left<0?" neg":"");
+$("biglabel").textContent=D.income?"mag je deze week nog uitgeven. Weekbudget: "+eur(c.week)+", al uitgegeven: "+eur(spent)+".":"Vul onderaan eerst je basisgegevens in.";
+$("splist").innerHTML=D.spend.slice(-4).reverse().map(function(x){var i=D.spend.indexOf(x);return "<li><span>"+esc(x.n||"Uitgave")+" <span class='mute'>"+new Date(x.t).toLocaleDateString("nl-NL",{day:"numeric",month:"short"})+"</span></span><span><b>"+eur(x.a)+"</b><button class='x' data-d='sp' data-i='"+i+"' aria-label='Verwijderen'>×</button></span></li>"}).join("");
+var h="";
+function pot(n,v){h+="<div class='pot'><span>"+n+"</span><span>"+eur(v)+"</span></div>"}
+pot("Inkomen",D.income);pot("Sparen/beleggen (eerst)",D.save);pot("Vaste lasten",c.fixed);pot("Boodschappen en gezin",D.groc);pot("Jaarlijkse kosten (reservering)",c.res);pot("Vrij te besteden",c.free);
+$("pots").innerHTML=h;
+var m="";
+if(!D.income)m+="<div class='msg info'>Begin met je nettoinkomen en je vaste lasten. Meer is niet nodig.</div>";
+else{
+if(c.free<0)m+="<div class='msg bad'>Je plan komt "+eur(-c.free)+" per maand tekort. Verlaag boodschappen, sparen of een vaste last, of zoek een abonnement om op te zeggen.</div>";
+else m+="<div class='msg ok'>Plan sluit: je houdt "+eur(c.free)+" per maand vrij te besteden over.</div>";
+if(D.ann.length){var r=sim(c.res);
+if(r.min<0){var fix=r.d>0?eur(-r.min/r.d):null;
+m+="<div class='msg bad'>Vóór de rekening van "+esc(r.name)+" ("+M[(r.cm+r.d)%12]+") ontbreekt "+eur(-r.min)+" in je jaarpotje. Vul nu "+eur(-r.min)+" aan"+(fix?" of zet "+fix+" extra per maand opzij":"")+".</div>"}
+else m+="<div class='msg ok'>Je jaarpotje dekt alle jaarlijkse rekeningen van de komende 12 maanden.</div>";
+var nx=D.ann.slice().sort(function(a,b){return((a.m-r.cm)+12)%12-((b.m-r.cm)+12)%12})[0];
+m+="<div class='msg info'>Eerstvolgende jaarlijkse rekening: "+esc(nx.n)+", "+eur(nx.a)+" in "+M[nx.m]+".</div>"}
+else m+="<div class='msg info'>Voeg je jaarlijkse rekeningen toe, dan houdt de app je spaarpotje bij.</div>"}
+$("check").innerHTML=m;
+$("fixed").innerHTML=D.fixed.map(function(x,i){return "<li><span>"+esc(x.n)+"</span><span><b>"+eur(x.a)+"</b><button class='x' data-d='f' data-i='"+i+"' aria-label='Verwijderen'>×</button></span></li>"}).join("");
+$("ann").innerHTML=D.ann.map(function(x,i){return "<li><span>"+esc(x.n)+" <span class='mute'>"+M[x.m]+"</span></span><span><b>"+eur(x.a)+"</b> <span class='mute'>("+eur(x.a/12)+"/mnd)</span><button class='x' data-d='a' data-i='"+i+"' aria-label='Verwijderen'>×</button></span></li>"}).join("");
+}
+["income","save","groc","pot"].forEach(function(k){$(k).value=D[k]||"";$(k).addEventListener("input",function(){D[k]=parseFloat($(k).value)||0;save();render()})});
+$("am").innerHTML=M.map(function(n,i){return "<option value='"+i+"'>"+n+"</option>"}).join("");
+$("am").value=new Date().getMonth();
+$("spadd").onclick=function(){var a=parseFloat($("sp").value);if(!(a>0))return;D.spend.push({a:a,n:$("sn").value.trim(),t:Date.now()});$("sp").value="";$("sn").value="";save();render()};
+$("fadd").onclick=function(){var a=parseFloat($("fa").value),n=$("fn").value.trim();if(!(a>0)||!n)return;D.fixed.push({n:n,a:a});$("fa").value="";$("fn").value="";save();render()};
+$("aadd").onclick=function(){var a=parseFloat($("aa").value),n=$("an").value.trim();if(!(a>0)||!n)return;D.ann.push({n:n,a:a,m:+$("am").value});$("aa").value="";$("an").value="";save();render()};
+document.addEventListener("click",function(e){var d=e.target.getAttribute&&e.target.getAttribute("data-d");if(!d)return;var i=+e.target.getAttribute("data-i");({sp:D.spend,f:D.fixed,a:D.ann})[d].splice(i,1);save();render()});
+render();
+</script>
+</body>
+</html>
