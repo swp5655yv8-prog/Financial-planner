@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2358e6"/><stop offset="1" stop-color="#0b1a3f"/></linearGradient>
+<radialGradient id="g" cx=".35" cy=".28" r=".95"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".55" stop-color="#e2aa30"/><stop offset="1" stop-color="#9a6a12"/></radialGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="262" r="204" fill="#05102b" opacity=".35"/>
+<circle cx="256" cy="256" r="198" fill="url(#g)"/>
+<circle cx="256" cy="256" r="198" fill="none" stroke="#fff3c4" stroke-opacity=".7" stroke-width="7"/>
+<circle cx="256" cy="256" r="172" fill="none" stroke="#7a4d0a" stroke-opacity=".5" stroke-width="5"/>
+<path d="M148 290C148 220 194 172 262 172c60 0 102 40 106 98v20z" fill="#6b4208"/>
+<path d="M170 262C176 214 212 188 262 188" fill="none" stroke="#e9b94a" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/>
+<rect x="124" y="284" width="268" height="30" rx="15" fill="#4f3005"/>
+<circle cx="268" cy="236" r="24" fill="#fff1b8"/>
+<circle cx="268" cy="236" r="12" fill="#ffd34d"/>
+<g stroke="#fff1b8" stroke-width="7" stroke-linecap="round"><path d="M268 190v-16M232 202l-11-11M304 202l11-11M214 236h-16M322 236h16"/></g>
+<text x="256" y="408" text-anchor="middle" font-family="Georgia,'DejaVu Serif',serif" font-size="92" font-weight="700" fill="#6b4208">€</text>
+</svg>
