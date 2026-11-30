@@ -28,3 +28,6 @@ Formaat: `{"geldig_van":"2026-12-03","geldig_tot":"2026-12-09","bron":"...","aan
 
 ## Icoon op je startscherm
 Open de GitHub Pages-link op je telefoon. iPhone: Deel > "Zet op beginscherm". Android: menu > "App installeren" of "Toevoegen aan startscherm". Upload ook `icon.svg`, `icon-180.png`, `icon-192.png`, `icon-512.png` en `manifest.webmanifest`.
+
+## Back-up
+Onderaan de planner staat een back-upsectie. Download of kopieer je gegevens regelmatig (bijvoorbeeld elke maand) en bewaar ze privé. Zet het back-upbestand niet in GitHub: het bevat al je cijfers.

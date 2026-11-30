@@ -172,6 +172,20 @@ li b{font-weight:600}
 </details>
 <p class="mute" style="margin-top:10px">Aanbiedingen volgt de app nog niet automatisch: die voer je zelf in.</p>
 </section>
+
+<section>
+<h2>Back-up</h2>
+<p class="mute">Je gegevens staan alleen op dit apparaat, in deze browser. De back-up bevat al je cijfers: bewaar hem privé en zet hem niet in GitHub.</p>
+<div class="row">
+<button id="bkdl">Back-up downloaden</button>
+<button id="bkcp">Kopieer back-up</button>
+</div>
+<label style="margin-top:10px">Herstellen: kies een back-upbestand of plak de tekst hieronder<input id="bkfile" type="file" accept=".json,application/json"></label>
+<textarea id="bkta" rows="4" style="width:100%;margin-top:8px;font:13px monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)" aria-label="Back-uptekst"></textarea>
+<div class="row" style="margin-top:8px"><button id="bkrs">Herstellen</button></div>
+<p class="mute" style="margin-top:6px">Herstellen vervangt je huidige gegevens.</p>
+<div id="bkmsg"></div>
+</section>
 </main>
 
 <script>
@@ -257,6 +271,11 @@ $("gadd").onclick=function(){var a=parseFloat($("ga").value);if(!(a>0))return;D.
 $("oadd").onclick=function(){var p=parseFloat($("op").value);if(!(p>0))return;D.off.push({i:+$("oi").value,s:+$("os").value,p:p});$("op").value="";save();render()};
 document.addEventListener("click",function(e){if(e.target.id=="guse"){D.groc=Math.round(GB);$("groc").value=D.groc;save();render()}});
 document.addEventListener("change",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-n");if(k===null||k===undefined)return;var i=+k,a=D.skip.indexOf(i);if(e.target.checked&&a>-1)D.skip.splice(a,1);if(!e.target.checked&&a<0)D.skip.push(i);save();render()});
+function bk(m,ok){$("bkmsg").innerHTML="<div class='msg "+(ok?"ok":"bad")+"'>"+m+"</div>"}
+$("bkdl").onclick=function(){try{var b=new Blob([JSON.stringify(D)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="planner-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();bk("Back-up gedownload. Bewaar het bestand veilig en zet het niet in GitHub.",1)}catch(e){bk("Downloaden lukt hier niet. Gebruik Kopieer back-up.",0)}};
+$("bkcp").onclick=function(){var t=JSON.stringify(D);$("bkta").value=t;function man(){$("bkta").select();bk("Kopiëren lukt niet automatisch. De tekst staat in het vak, kopieer hem zelf.",0)}try{navigator.clipboard.writeText(t).then(function(){bk("Back-up gekopieerd. Plak hem in een notitie die je veilig bewaart.",1)},man)}catch(e){man()}};
+$("bkfile").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$("bkta").value=r.result};r.readAsText(f)};
+$("bkrs").onclick=function(){try{var j=JSON.parse($("bkta").value);if(!j||typeof j!="object"||!Array.isArray(j.fixed)||!Array.isArray(j.ann))throw 0;D=Object.assign(D,j);save();bk("Hersteld. De pagina wordt opnieuw geladen.",1);setTimeout(function(){location.reload()},800)}catch(e){bk("Dit is geen geldige back-up. Plak de volledige tekst.",0)}};
 $("fuadd").onclick=function(){var k=parseFloat($("fk").value),v=parseFloat($("fv").value),pr=parseFloat($("fp").value);if(!(k>0&&v>0&&pr>0))return;D.ex.push({n:"Brandstof ("+k+" km per week)",q:Math.round(k*v/10)/10,p:pr,s:"Brandstof",f:0});$("fk").value="";$("fv").value="";$("fp").value="";save();render()};
 $("eadd").onclick=function(){var q=parseFloat($("eq").value)||1,p=parseFloat($("ep").value),n=$("en").value.trim();if(!(p>0)||!n)return;D.ex.push({n:n,q:q,p:p,s:$("es").value,f:+$("ef").value});$("en").value="";$("ep").value="";$("eq").value=1;save();render()};
 try{fetch("aanbiedingen.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.aanbiedingen)return;var n=0;j.aanbiedingen.forEach(function(a){var i=-1,s=S.indexOf(a.winkel);I.forEach(function(it,k){if(i<0&&it[0].toLowerCase().indexOf(String(a.product).toLowerCase())>-1)i=k});if(i>-1&&s>-1&&a.prijs>0){FO.push({i:i,s:s,p:+a.prijs});n++}});var old=j.geldig_tot&&new Date(j.geldig_tot+"T23:59:59")<new Date();$("fbanner").innerHTML="<div class='msg "+(old||!n?"bad":"ok")+"'>"+(n?n+" aanbiedingen geladen, geldig t/m "+esc(j.geldig_tot||"onbekend")+(old?". Let op: verlopen, ververs de aanbiedingen.":"."):"Nog geen aanbiedingen geladen. Vraag Claude om te verversen.")+"</div>";render()}).catch(function(){})}catch(e){}
